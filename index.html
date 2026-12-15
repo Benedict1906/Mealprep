@@ -34,7 +34,15 @@
           </svg>
           What Should I Eat?</a
         >
-        <nav aria-label="Main navigation">
+        <button
+          class="menu"
+          type="button"
+          aria-controls="nav"
+          aria-expanded="false"
+        >
+          Menu ▾
+        </button>
+        <nav id="nav" aria-label="Main navigation">
           <a href="index.html" aria-current="page">Meal ideas</a
           ><a href="planner.html">Week planner</a
           ><a href="submit.html">Submit an idea</a>
@@ -45,7 +53,7 @@
       <section class="hero">
         <div>
           <span class="kicker"><i></i> THE EVERYDAY COOKBOOK</span>
-          <h1>What should<br />I <em>eat?</em></h1>
+          <h1>What should I <em>eat?</em></h1>
           <p>
             Simple meals for busy days. Find your next bite,<br class="wide" />
             then make a plan for the week.
@@ -65,8 +73,8 @@
       </section>
       <section class="picker">
         <div>
-          <span class="kicker light">THE MEAL GENERATOR</span>
-          <h2>Let the kitchen pick.</h2>
+          <span class="kicker light">PICK A MEAL</span>
+          <h2>What’s on the menu?</h2>
         </div>
         <form id="pick">
           <label
@@ -75,17 +83,17 @@
               <option>Lunch</option>
               <option>Dinner</option>
             </select></label
-          ><button class="butter">⚄ &nbsp; Pick a meal</button>
+          ><button class="butter">Show matching meals</button>
         </form>
       </section>
-      <div role="status" id="picked"></div>
+
       <section id="library">
         <div class="sectiontitle">
           <div>
             <span class="kicker">01 &nbsp;/&nbsp; THE COLLECTION</span>
-            <h2>Recipe notebook</h2>
+            <h2 id="results" tabindex="-1">Recipe notebook</h2>
           </div>
-          <span id="count"></span>
+          <span id="count" role="status"></span>
         </div>
         <div class="filters" aria-label="Filter recipes">
           <button class="chip" data-filter="All meals" aria-pressed="true">
@@ -102,15 +110,25 @@
         </div>
         <div id="cards" class="cards"></div>
       </section>
-      <p id="message" role="status"></p>
+      <p id="message" class="toast" role="status" aria-atomic="true"></p>
       <noscript
         >Enable JavaScript to load recipes and use your planner.</noscript
       >
     </main>
     <footer>
       <div class="shell">
-        <b>What Should I Eat?</b
-        ><span>A small cookbook for everyday life.</span>
+        <div>
+          <b>What Should I Eat?</b>
+          <p>
+            Find a recipe, plan your week, and turn your meals into a shopping
+            list.
+          </p>
+        </div>
+        <div class="footlinks" role="navigation" aria-label="Footer navigation">
+          <a href="index.html#library">Browse recipes</a
+          ><a href="planner.html">Week planner</a
+          ><a href="submit.html">Submit an idea</a>
+        </div>
       </div>
     </footer>
   </body>
