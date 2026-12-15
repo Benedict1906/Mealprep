@@ -34,7 +34,15 @@
           </svg>
           What Should I Eat?</a
         >
-        <nav aria-label="Main navigation">
+        <button
+          class="menu"
+          type="button"
+          aria-controls="nav"
+          aria-expanded="false"
+        >
+          Menu ▾
+        </button>
+        <nav id="nav" aria-label="Main navigation">
           <a href="index.html">Meal ideas</a
           ><a href="planner.html" aria-current="page">Week planner</a
           ><a href="submit.html">Submit an idea</a>
@@ -46,31 +54,56 @@
       <h1>Your week <em>in meals.</em></h1>
       <p class="intro">
         Mix and match meals for each day. Your shopping list brings their
-        ingredients together.
+        ingredients together. Your selections are saved in this browser. To
+        change a slot, choose another recipe or “No meal planned.”
       </p>
       <div class="panel">
-        <label>Choose a week <input type="date" id="week" required /></label
-        ><span id="range"></span>
+        <label
+          >Choose a week
+          <input
+            type="week"
+            placeholder="2026-W01"
+            aria-describedby="range"
+            id="week"
+            required /></label
+        ><span id="range"></span
+        ><button type="button" class="secondary" id="clearWeek" disabled>
+          Clear this week
+        </button>
       </div>
       <div id="schedule"></div>
-      <section class="panel block">
+      <section class="panel block" id="shopping">
         <span class="kicker">FROM YOUR PLAN</span>
         <h2>Shopping list</h2>
         <p>
           Each planned meal makes one serving. Repeated ingredients are grouped
           with their recipe quantities.
         </p>
+        <p id="printRange"></p>
+        <button type="button" class="secondary" id="printList" disabled>
+          Print shopping list
+        </button>
         <ul id="groceries"></ul>
       </section>
-      <p id="message" role="status"></p>
+      <p id="message" class="toast" role="status" aria-atomic="true"></p>
       <noscript
         >Enable JavaScript to load recipes and use your planner.</noscript
       >
     </main>
     <footer>
       <div class="shell">
-        <b>What Should I Eat?</b
-        ><span>A small cookbook for everyday life.</span>
+        <div>
+          <b>What Should I Eat?</b>
+          <p>
+            Find a recipe, plan your week, and turn your meals into a shopping
+            list.
+          </p>
+        </div>
+        <div class="footlinks" role="navigation" aria-label="Footer navigation">
+          <a href="index.html#library">Browse recipes</a
+          ><a href="planner.html">Week planner</a
+          ><a href="submit.html">Submit an idea</a>
+        </div>
       </div>
     </footer>
   </body>
